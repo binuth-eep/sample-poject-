@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ශිෂ්‍ය කළමනාකරණ පද්ධතිය - Student Management</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-section {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #e3e8ff;
+        }
+        
+        .form-section h3 {
+            margin-top: 0;
+            color: #4c63d2;
+            font-size: 1.4em;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input[type="text"], input[type="email"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #4c63d2;
+            box-shadow: 0 0 0 3px rgba(76, 99, 210, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            color: white;
+        }
+        
+        .students-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background-color: #f8f9ff;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 ශිෂ්‍ය කළමනාකරණ පද්ධතිය</h1>
+            <p>Student Management System - CRUD Operations</p>
+        </div>
+        
+        <div class="content">
+            <div id="successMessage" class="success-message"></div>
+            
+            <div class="form-section">
+                <h3 id="formTitle">🆕 නව ශිෂ්‍යයෙක් එකතු කරන්න (Add New Student)</h3>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">නම (Name):</label>
+                        <input type="text" id="studentName" name="name" required placeholder="ශිෂ්‍යයාගේ නම ටයිප් කරන්න">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentEmail">ඊමේල් (Email):</label>
+                        <input type="email" id="studentEmail" name="email" required placeholder="example@gmail.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentAge">වයස (Age):</label>
+                        <input type="number" id="studentAge" name="age" required min="5" max="100" placeholder="වයස">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentGrade">ශ්‍රේණිය (Grade):</label>
+                        <input type="text" id="studentGrade" name="grade" required placeholder="උදා: 10වන ශ්‍රේණිය">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        ➕ ශිෂ්‍යයා එකතු කරන්න
+                    </button>
+                    <button type="button" class="btn btn-warning" id="cancelBtn" style="display:none;" onclick="cancelEdit()">
+                        ❌ අවලංගු කරන්න
+                    </button>
+                </form>
+            </div>
+            
+            <div class="students-table">
+                <h3 style="padding: 20px; margin: 0; background: #f8f9ff; color: #4c63d2;">
+                    👥 ශිෂ්‍ය ලැයිස්තුව (Students List)
+                </h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>නම (Name)</th>
+                            <th>ඊමේල් (Email)</th>
+                            <th>වයස (Age)</th>
+                            <th>ශ්‍රේණිය (Grade)</th>
+                            <th>ක්‍රියාමාර්ග (Actions)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="6" class="no-data">
+                                📚 තවම ශිෂ්‍යයන් නොමැත. ඉහත form එකෙන් ශිෂ්‍යයන් එකතු කරන්න!<br>
+                                <small>No students added yet. Use the form above to add students!</small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // In-memory storage for students (localStorage වෙනුවට)
+        let students = [];
+        let editingId = null;
+        let nextId = 1;
+
+        // DOM elements
+        const form = document.getElementById('studentForm');
+        const tableBody = document.getElementById('studentsTableBody');
+        const successMessage = document.getElementById('successMessage');
+        const formTitle = document.getElementById('formTitle');
+        const submitBtn = document.getElementById('submitBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        // Form submit event
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const student = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                age: parseInt(formData.get('age')),
+                grade: formData.get('grade')
+            };
+
+            if (editingId) {
+                // Update existing student
+                updateStudent(editingId, student);
+            } else {
+                // Add new student
+                addStudent(student);
+            }
+        });
+
+        // CREATE - Add new student
+        function addStudent(student) {
+            student.id = nextId++;
+            students.push(student);
+            
+            showSuccessMessage(`✅ ${student.name} සාර්ථකව එකතු කරන ලදී!`);
+            form.reset();
+            renderStudents();
+        }
+
+        // READ - Display all students
+        function renderStudents() {
+            if (students.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="no-data">
+                            📚 තවම ශිෂ්‍යයන් නොමැත. ඉහත form එකෙන් ශිෂ්‍යයන් එකතු කරන්න!<br>
+                            <small>No students added yet. Use the form above to add students!</small>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = students.map(student => `
+                <tr>
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.email}</td>
+                    <td>${student.age}</td>
+                    <td>${student.grade}</td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editStudent(${student.id})" title="Edit">
+                            ✏️ සංස්කරණය
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteStudent(${student.id})" title="Delete">
+                            🗑️ ඉවත් කරන්න
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // UPDATE - Edit student
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            // Fill form with student data
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('studentEmail').value = student.email;
+            document.getElementById('studentAge').value = student.age;
+            document.getElementById('studentGrade').value = student.grade;
+
+            // Update form appearance
+            editingId = id;
+            formTitle.textContent = `✏️ ${student.name} සංස්කරණය කරන්න (Edit Student)`;
+            submitBtn.textContent = '💾 යාවත්කාලීන කරන්න';
+            submitBtn.className = 'btn btn-success';
+            cancelBtn.style.display = 'inline-block';
+
+            // Scroll to form
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateStudent(id, updatedData) {
+            const index = students.findIndex(s => s.id === id);
+            if (index !== -1) {
+                students[index] = { ...students[index], ...updatedData };
+                showSuccessMessage(`✅ ${updatedData.name} සාර්ථකව යාවත්කාලීන කරන ලදී!`);
+                cancelEdit();
+                renderStudents();
+            }
+        }
+
+        // DELETE - Remove student
+        function deleteStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            if (confirm(`ඔබට ${student.name} ඉවත් කිරීමට අවශ්‍යද?\nAre you sure you want to delete ${student.name}?`)) {
+                students = students.filter(s => s.id !== id);
+                showSuccessMessage(`🗑️ ${student.name} සාර්ථකව ඉවත් කරන ලදී!`);
+                renderStudents();
+
+                // If editing this student, cancel edit
+                if (editingId === id) {
+                    cancelEdit();
+                }
+            }
+        }
+
+        // Cancel edit mode
+        function cancelEdit() {
+            editingId = null;
+            form.reset();
+            formTitle.textContent = '🆕 නව ශිෂ්‍යයෙක් එකතු කරන්න (Add New Student)';
+            submitBtn.textContent = '➕ ශිෂ්‍යයා එකතු කරන්න';
+            submitBtn.className = 'btn btn-primary';
+            cancelBtn.style.display = 'none';
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // Add some sample data for demonstration
+        function addSampleData() {
+            const sampleStudents = [
+                { name: 'කමල් පෙරේරා', email: 'kamal@gmail.com', age: 16, grade: '10වන ශ්‍රේණිය' },
+                { name: 'සුනිල් සිල්වා', email: 'sunil@gmail.com', age: 17, grade: '11වන ශ්‍රේණිය' },
+                { name: 'නිමල් ප්‍රනාන්දු', email: 'nimal@gmail.com', age: 15, grade: '9වන ශ්‍රේණිය' }
+            ];
+
+            sampleStudents.forEach(student => {
+                addStudent(student);
+            });
+        }
+
+        // Add sample data button (for demo purposes)
+        setTimeout(() => {
+            if (students.length === 0) {
+                const addSampleBtn = document.createElement('button');
+                addSampleBtn.textContent = '📝 Demo data එකතු කරන්න';
+                addSampleBtn.className = 'btn btn-primary';
+                addSampleBtn.onclick = addSampleData;
+                addSampleBtn.style.margin = '10px 0';
+                
+                document.querySelector('.form-section').appendChild(addSampleBtn);
+            }
+        }, 2000);
+
+        // Initialize
+        renderStudents();
+    </script>
+</body>
+</html>
