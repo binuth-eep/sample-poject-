@@ -1,447 +1,566 @@
-<!DOCTYPE html>
-<html lang="si">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ශිෂ්‍ය කළමනාකරණ පද්ධතිය - Student Management</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            margin: 0;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .header p {
-            margin: 10px 0 0 0;
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        .form-section {
-            background: #f8f9ff;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            border: 2px solid #e3e8ff;
-        }
-        
-        .form-section h3 {
-            margin-top: 0;
-            color: #4c63d2;
-            font-size: 1.4em;
-        }
-        
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            color: #555;
-        }
-        
-        input[type="text"], input[type="email"], input[type="number"] {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            box-sizing: border-box;
-        }
-        
-        input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus {
-            outline: none;
-            border-color: #4c63d2;
-            box-shadow: 0 0 0 3px rgba(76, 99, 210, 0.1);
-        }
-        
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            margin-right: 10px;
-            margin-bottom: 10px;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-success {
-            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
-            color: white;
-        }
-        
-        .btn-danger {
-            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
-            color: white;
-        }
-        
-        .btn-warning {
-            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
-            color: white;
-        }
-        
-        .students-table {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        th {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            padding: 15px;
-            text-align: left;
-            font-weight: 600;
-        }
-        
-        td {
-            padding: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        tr:hover {
-            background-color: #f8f9ff;
-        }
-        
-        .no-data {
-            text-align: center;
-            padding: 40px;
-            color: #888;
-            font-style: italic;
-            font-size: 1.1em;
-        }
-        
-        .success-message {
-            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                margin: 10px;
-                border-radius: 10px;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            .header {
-                padding: 20px;
-            }
-            
-            .header h1 {
-                font-size: 2em;
-            }
-            
-            table {
-                font-size: 14px;
-            }
-            
-            th, td {
-                padding: 10px 8px;
-            }
-        }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AgreePath — Frontend Demo</title>
+<meta name="description" content="AgreePath demo (HTML/CSS/JS only) — mobile-first responsive planting guide with premium gating, chatbot stub, plant-ID demo." />
+<style>
+  /* ---------------------
+     Mobile-first base
+     --------------------- */
+  :root{
+    --bg: #ffffff;
+    --card: #f6f8fb;
+    --text: #0f1724;
+    --muted: #556;
+    --accent: #0a7a5f;
+    --danger: #b00020;
+    --radius: 12px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  [data-theme="dark"]{
+    --bg:#071226; --card:#08182a; --text:#e6eef8; --muted:#9aa9bf; --accent:#16a085;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:14px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0b6);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+  .muted{color:var(--muted);font-size:13px}
+  nav{display:flex;gap:8px;align-items:center}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;background:var(--accent);color:white;font-weight:600}
+  a.link{color:var(--muted);text-decoration:none;padding:6px;border-radius:8px}
+  a.link.active{background:rgba(0,0,0,0.06);color:var(--text)}
+  .grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .card{background:var(--card);padding:12px;border-radius:var(--radius);flex:1 1 calc(50% - 10px);min-width:160px}
+  .card h3{margin:0 0 6px 0}
+  .hero{padding:6px 0}
+  .auth-panel{max-width:520px;margin:18px auto;padding:12px;border-radius:12px;background:var(--card)}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-top:8px}
+  button, .btn{cursor:pointer}
+  .small{font-size:13px}
+  .error{color:var(--danger)}
+  footer{margin-top:24px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
+  .chatbox{min-height:60px;padding:10px;border-radius:10px;background:rgba(0,0,0,0.03)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.03);font-size:13px}
+  .result{padding:12px;border-radius:10px;background:rgba(0,0,0,0.03);margin-top:8px}
+  img.preview{max-width:98%;border-radius:10px;margin-top:8px}
+  @media(min-width:740px){
+    .card{flex:1 1 calc(33.333% - 12px)}
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🎓 ශිෂ්‍ය කළමනාකරණ පද්ධතිය</h1>
-            <p>Student Management System - CRUD Operations</p>
-        </div>
-        
-        <div class="content">
-            <div id="successMessage" class="success-message"></div>
-            
-            <div class="form-section">
-                <h3 id="formTitle">🆕 නව ශිෂ්‍යයෙක් එකතු කරන්න (Add New Student)</h3>
-                <form id="studentForm">
-                    <div class="form-group">
-                        <label for="studentName">නම (Name):</label>
-                        <input type="text" id="studentName" name="name" required placeholder="ශිෂ්‍යයාගේ නම ටයිප් කරන්න">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="studentEmail">ඊමේල් (Email):</label>
-                        <input type="email" id="studentEmail" name="email" required placeholder="example@gmail.com">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="studentAge">වයස (Age):</label>
-                        <input type="number" id="studentAge" name="age" required min="5" max="100" placeholder="වයස">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="studentGrade">ශ්‍රේණිය (Grade):</label>
-                        <input type="text" id="studentGrade" name="grade" required placeholder="උදා: 10වන ශ්‍රේණිය">
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary" id="submitBtn">
-                        ➕ ශිෂ්‍යයා එකතු කරන්න
-                    </button>
-                    <button type="button" class="btn btn-warning" id="cancelBtn" style="display:none;" onclick="cancelEdit()">
-                        ❌ අවලංගු කරන්න
-                    </button>
-                </form>
-            </div>
-            
-            <div class="students-table">
-                <h3 style="padding: 20px; margin: 0; background: #f8f9ff; color: #4c63d2;">
-                    👥 ශිෂ්‍ය ලැයිස්තුව (Students List)
-                </h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>නම (Name)</th>
-                            <th>ඊමේල් (Email)</th>
-                            <th>වයස (Age)</th>
-                            <th>ශ්‍රේණිය (Grade)</th>
-                            <th>ක්‍රියාමාර්ග (Actions)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentsTableBody">
-                        <tr>
-                            <td colspan="6" class="no-data">
-                                📚 තවම ශිෂ්‍යයන් නොමැත. ඉහත form එකෙන් ශිෂ්‍යයන් එකතු කරන්න!<br>
-                                <small>No students added yet. Use the form above to add students!</small>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+<div class="wrap" id="app" data-theme="">
+  <header>
+    <div class="brand">
+      <div class="logo">AP</div>
+      <div>
+        <div style="font-weight:800">AgreePath</div>
+        <div class="muted small">Crop planting guide — demo (frontend-only)</div>
+      </div>
     </div>
 
-    <script>
-        // In-memory storage for students (localStorage වෙනුවට)
-        let students = [];
-        let editingId = null;
-        let nextId = 1;
+    <nav id="nav">
+      <!-- links inserted by JS -->
+    </nav>
+  </header>
 
-        // DOM elements
-        const form = document.getElementById('studentForm');
-        const tableBody = document.getElementById('studentsTableBody');
-        const successMessage = document.getElementById('successMessage');
-        const formTitle = document.getElementById('formTitle');
-        const submitBtn = document.getElementById('submitBtn');
-        const cancelBtn = document.getElementById('cancelBtn');
+  <main id="main">
+    <!-- content inserted by JS -->
+  </main>
 
-        // Form submit event
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(form);
-            const student = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                age: parseInt(formData.get('age')),
-                grade: formData.get('grade')
-            };
+  <footer>
+    <div class="muted small">AgreePath demo • Runs entirely in your browser • Not production-ready</div>
+  </footer>
+</div>
 
-            if (editingId) {
-                // Update existing student
-                updateStudent(editingId, student);
-            } else {
-                // Add new student
-                addStudent(student);
-            }
-        });
+<script>
+/* =========================================================
+   AgreePath — Frontend-only demo
+   - client-side "DB" stored in localStorage
+   - seeded admin account:
+       email: admin@example.com
+       password: adminpass
+   ========================================================= */
 
-        // CREATE - Add new student
-        function addStudent(student) {
-            student.id = nextId++;
-            students.push(student);
-            
-            showSuccessMessage(`✅ ${student.name} සාර්ථකව එකතු කරන ලදී!`);
-            form.reset();
-            renderStudents();
-        }
+/* -------------------------
+   Utilities
+   ------------------------- */
+const Q = s => document.querySelector(s);
+const QS = s => Array.from(document.querySelectorAll(s));
+const uid = () => Math.random().toString(36).slice(2,9);
+const app = document.getElementById('app');
+const main = document.getElementById('main');
+const nav = document.getElementById('nav');
 
-        // READ - Display all students
-        function renderStudents() {
-            if (students.length === 0) {
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="no-data">
-                            📚 තවම ශිෂ්‍යයන් නොමැත. ඉහත form එකෙන් ශිෂ්‍යයන් එකතු කරන්න!<br>
-                            <small>No students added yet. Use the form above to add students!</small>
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
+/* -------------------------
+   Translations (skeleton)
+   ------------------------- */
+const TRANSLATIONS = {
+  en: {
+    site_title: 'AgreePath',
+    login: 'Login',
+    logout: 'Logout',
+    register: 'Register',
+    dashboard: 'Dashboard',
+    upgrade: 'Upgrade to Premium',
+    simulate_payment: 'Simulate Payment',
+    chatbot: 'Chatbot',
+    plant_id: 'Plant Identification (Demo)',
+    upload_photo: 'Upload photo',
+    identify: 'Identify',
+    admin: 'Admin',
+    crops: 'Crops',
+    home: 'Home',
+  },
+  si: {
+    site_title: 'ඇග්‍රීපත්',
+    login: 'ඇතුල් වන්න',
+    logout: 'පිටවීම',
+    register: 'ලියාපදිංචි වන්න',
+    dashboard: 'ඩෑෂ්බෝර්ඩ්',
+    upgrade: 'ප්‍රිමියම් වෙත යොමු වන්න',
+    simulate_payment: 'ගෙවීම් නකල කරන්න',
+    chatbot: 'චැට්බොට්',
+    plant_id: 'සැමිඬහනය (ඩෙමෝ)',
+    upload_photo: 'පින්තූරය උඩුගත කරන්න',
+    identify: 'හඳුනා ගැනීම',
+    admin: 'පරිපාලක',
+    crops: 'වගා',
+    home: 'මුල්පිට',
+  }
+};
+let lang = localStorage.getItem('agree_lang') || 'en';
+function t(k){ return (TRANSLATIONS[lang] && TRANSLATIONS[lang][k]) || k; }
 
-            tableBody.innerHTML = students.map(student => `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${student.name}</td>
-                    <td>${student.email}</td>
-                    <td>${student.age}</td>
-                    <td>${student.grade}</td>
-                    <td>
-                        <button class="btn btn-warning" onclick="editStudent(${student.id})" title="Edit">
-                            ✏️ සංස්කරණය
-                        </button>
-                        <button class="btn btn-danger" onclick="deleteStudent(${student.id})" title="Delete">
-                            🗑️ ඉවත් කරන්න
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
-        }
+/* -------------------------
+   Client-side storage shim
+   ------------------------- */
+const STORE_KEY = 'agreepath_demo_v1';
+const seedData = {
+  users: [
+    // seeded admin (demo-only). Password stored plainly for demo.
+    { id: 'u_admin', username: 'Admin', email: 'admin@example.com', password: 'adminpass', is_premium: true, is_admin: true, created_at: Date.now() }
+  ],
+  crops: [
+    { id: 'c1', title: 'Rice', short_desc: 'Quick rice guide', long_desc: 'Rice: Plant after monsoon. Soil: wet, pH 5.5-6.5. Seedling age: 21-30 days.', premium_only: false },
+    { id: 'c2', title: 'Maize', short_desc: 'Quick maize guide (premium)', long_desc: 'Maize: Plant in well-drained soil; fertilize at 3 weeks.', premium_only: true }
+  ],
+  sessions: null // will store session info: { userId: 'u_xx' }
+};
 
-        // UPDATE - Edit student
-        function editStudent(id) {
-            const student = students.find(s => s.id === id);
-            if (!student) return;
+function readStore(){
+  const raw = localStorage.getItem(STORE_KEY);
+  if(!raw){
+    localStorage.setItem(STORE_KEY, JSON.stringify(seedData));
+    return JSON.parse(JSON.stringify(seedData));
+  }
+  try {
+    return JSON.parse(raw);
+  } catch(e){
+    localStorage.setItem(STORE_KEY, JSON.stringify(seedData));
+    return JSON.parse(JSON.stringify(seedData));
+  }
+}
+function saveStore(data){
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+}
+let DB = readStore();
 
-            // Fill form with student data
-            document.getElementById('studentName').value = student.name;
-            document.getElementById('studentEmail').value = student.email;
-            document.getElementById('studentAge').value = student.age;
-            document.getElementById('studentGrade').value = student.grade;
+/* -------------------------
+   Session management
+   ------------------------- */
+function setSession(userId){
+  DB.sessions = { userId, created_at: Date.now() };
+  saveStore(DB);
+}
+function clearSession(){
+  DB.sessions = null; saveStore(DB);
+}
+function currentUser(){
+  if(!DB.sessions || !DB.sessions.userId) return null;
+  return DB.users.find(u => u.id === DB.sessions.userId) || null;
+}
 
-            // Update form appearance
-            editingId = id;
-            formTitle.textContent = `✏️ ${student.name} සංස්කරණය කරන්න (Edit Student)`;
-            submitBtn.textContent = '💾 යාවත්කාලීන කරන්න';
-            submitBtn.className = 'btn btn-success';
-            cancelBtn.style.display = 'inline-block';
+/* -------------------------
+   Theme persistence
+   ------------------------- */
+(function(){
+  const saved = localStorage.getItem('agree_theme') || '';
+  if(saved) app.setAttribute('data-theme', saved);
+})();
+function toggleTheme(){
+  const cur = app.getAttribute('data-theme') || 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  app.setAttribute('data-theme', next);
+  localStorage.setItem('agree_theme', next);
+}
 
-            // Scroll to form
-            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
-        }
+/* -------------------------
+   Render top nav
+   ------------------------- */
+function renderNav(){
+  const u = currentUser();
+  nav.innerHTML = '';
+  const links = [
+    {p:'home', label: t('home')},
+    {p:'crops', label: t('crops')}
+  ];
+  links.forEach(l=>{
+    const a = document.createElement('a'); a.href='#'+l.p; a.className = 'link'; a.textContent = l.label;
+    if(location.hash.replace('#','') === l.p || (location.hash==='' && l.p==='home')) a.classList.add('active');
+    nav.appendChild(a);
+  });
+  if(u){
+    const aDash = document.createElement('a'); aDash.href='#dashboard'; aDash.className='link'; aDash.textContent = t('dashboard'); nav.appendChild(aDash);
+    const userBtn = document.createElement('span'); userBtn.className='chip'; userBtn.textContent = u.username; nav.appendChild(userBtn);
+    const logout = document.createElement('a'); logout.href='#logout'; logout.className='link'; logout.textContent = t('logout'); nav.appendChild(logout);
+  } else {
+    const aLogin = document.createElement('a'); aLogin.href='#login'; aLogin.className='link'; aLogin.textContent = t('login'); nav.appendChild(aLogin);
+    const aReg = document.createElement('a'); aReg.href='#register'; aReg.className='link'; aReg.textContent = t('register'); nav.appendChild(aReg);
+  }
 
-        function updateStudent(id, updatedData) {
-            const index = students.findIndex(s => s.id === id);
-            if (index !== -1) {
-                students[index] = { ...students[index], ...updatedData };
-                showSuccessMessage(`✅ ${updatedData.name} සාර්ථකව යාවත්කාලීන කරන ලදී!`);
-                cancelEdit();
-                renderStudents();
-            }
-        }
+  const themeBtn = document.createElement('a'); themeBtn.href='javascript:;'; themeBtn.className='link'; themeBtn.textContent = '🌓'; themeBtn.onclick = toggleTheme;
+  nav.appendChild(themeBtn);
 
-        // DELETE - Remove student
-        function deleteStudent(id) {
-            const student = students.find(s => s.id === id);
-            if (!student) return;
+  // language switch
+  const langBtn = document.createElement('a'); langBtn.href='javascript:;'; langBtn.className='link'; langBtn.textContent = (lang==='en'?'සිංහල':'EN');
+  langBtn.onclick = ()=>{
+    lang = (lang==='en'?'si':'en'); localStorage.setItem('agree_lang', lang); render(); 
+  };
+  nav.appendChild(langBtn);
 
-            if (confirm(`ඔබට ${student.name} ඉවත් කිරීමට අවශ්‍යද?\nAre you sure you want to delete ${student.name}?`)) {
-                students = students.filter(s => s.id !== id);
-                showSuccessMessage(`🗑️ ${student.name} සාර්ථකව ඉවත් කරන ලදී!`);
-                renderStudents();
+  // admin link if admin
+  if(u && u.is_admin){
+    const aAdmin = document.createElement('a'); aAdmin.href='#admin'; aAdmin.className='link'; aAdmin.textContent = t('admin');
+    nav.appendChild(aAdmin);
+  }
+}
 
-                // If editing this student, cancel edit
-                if (editingId === id) {
-                    cancelEdit();
-                }
-            }
-        }
+/* -------------------------
+   Routing & rendering
+   ------------------------- */
+function render(){
+  renderNav();
+  const route = location.hash.replace('#','') || 'home';
+  if(route === 'home') renderHome();
+  else if(route === 'crops') renderCrops();
+  else if(route === 'crop') renderCrop();
+  else if(route === 'login') renderLogin();
+  else if(route === 'register') renderRegister();
+  else if(route === 'dashboard') renderDashboard();
+  else if(route === 'plant') renderPlantId();
+  else if(route === 'chat') renderChat();
+  else if(route === 'admin') renderAdmin();
+  else if(route === 'logout'){ clearSession(); render(); }
+  else renderHome();
+}
 
-        // Cancel edit mode
-        function cancelEdit() {
-            editingId = null;
-            form.reset();
-            formTitle.textContent = '🆕 නව ශිෂ්‍යයෙක් එකතු කරන්න (Add New Student)';
-            submitBtn.textContent = '➕ ශිෂ්‍යයා එකතු කරන්න';
-            submitBtn.className = 'btn btn-primary';
-            cancelBtn.style.display = 'none';
-        }
+/* -------------------------
+   Home
+   ------------------------- */
+function renderHome(){
+  const template = `
+    <section class="hero">
+      <h1 style="margin:0">${t('site_title')}</h1>
+      <p class="muted small">Mobile-first demo: responsive planting guides, premium gating, plant-ID & chat stub.</p>
+    </section>
+    <section class="grid" id="cards">
+    </section>
+  `;
+  main.innerHTML = template;
+  const container = document.getElementById('cards');
+  DB.crops.forEach(c=>{
+    const el = document.createElement('a'); el.className='card'; el.href='#crop?id='+c.id;
+    el.innerHTML = `<h3>${c.title}</h3><div class="muted small">${c.short_desc}</div>${c.premium_only?'<div class="muted small" style="margin-top:8px">Premium</div>':''}`;
+    container.appendChild(el);
+  });
 
-        // Show success message
-        function showSuccessMessage(message) {
-            successMessage.textContent = message;
-            successMessage.style.display = 'block';
-            
-            setTimeout(() => {
-                successMessage.style.display = 'none';
-            }, 3000);
-        }
+  // quick actions
+  const plantCard = document.createElement('a'); plantCard.className='card'; plantCard.href='#plant'; plantCard.innerHTML = `<h3>${t('plant_id')}</h3><div class="muted small">Upload a photo and see demo result</div>`; container.appendChild(plantCard);
+  const chatCard = document.createElement('a'); chatCard.className='card'; chatCard.href='#chat'; chatCard.innerHTML = `<h3>${t('chatbot')}</h3><div class="muted small">Ask a farming question</div>`; container.appendChild(chatCard);
+}
 
-        // Add some sample data for demonstration
-        function addSampleData() {
-            const sampleStudents = [
-                { name: 'කමල් පෙරේරා', email: 'kamal@gmail.com', age: 16, grade: '10වන ශ්‍රේණිය' },
-                { name: 'සුනිල් සිල්වා', email: 'sunil@gmail.com', age: 17, grade: '11වන ශ්‍රේණිය' },
-                { name: 'නිමල් ප්‍රනාන්දු', email: 'nimal@gmail.com', age: 15, grade: '9වන ශ්‍රේණිය' }
-            ];
+/* -------------------------
+   Crops list & crop page
+   ------------------------- */
+function renderCrops(){
+  main.innerHTML = `<h2>${t('crops')}</h2><div class="grid" id="cards"></div>`;
+  const container = document.getElementById('cards');
+  DB.crops.forEach(c=>{
+    const el = document.createElement('div'); el.className='card';
+    el.innerHTML = `<h3>${c.title}</h3><div class="muted small">${c.short_desc}</div><div style="margin-top:8px"><a class="btn" href="#crop?id=${c.id}">Open</a></div>`;
+    container.appendChild(el);
+  });
+}
 
-            sampleStudents.forEach(student => {
-                addStudent(student);
-            });
-        }
+function renderCrop(){
+  const params = new URLSearchParams(location.hash.split('?')[1] || location.search);
+  const id = params.get('id') || (location.hash.includes('?id=') ? location.hash.split('?id=')[1] : null);
+  const crop = DB.crops.find(x=>x.id === id);
+  if(!crop){ main.innerHTML = `<p>Crop not found</p><p><a href="#crops" class="link">Back to crops</a></p>`; return; }
+  const user = currentUser();
+  if(crop.premium_only && (!user || !user.is_premium)){
+    main.innerHTML = `<div class="auth-panel"><h2>${crop.title} — Premium</h2><p class="muted">This content is premium. <a class="btn" href="#dashboard">Upgrade</a></p></div>`; return;
+  }
+  main.innerHTML = `<h2>${crop.title}</h2><div class="result">${crop.long_desc.replace(/\n/g,'<br>')}</div><p style="margin-top:12px"><a href="#crops" class="link">Back</a></p>`;
+}
 
-        // Add sample data button (for demo purposes)
-        setTimeout(() => {
-            if (students.length === 0) {
-                const addSampleBtn = document.createElement('button');
-                addSampleBtn.textContent = '📝 Demo data එකතු කරන්න';
-                addSampleBtn.className = 'btn btn-primary';
-                addSampleBtn.onclick = addSampleData;
-                addSampleBtn.style.margin = '10px 0';
-                
-                document.querySelector('.form-section').appendChild(addSampleBtn);
-            }
-        }, 2000);
+/* -------------------------
+   Login / Register
+   ------------------------- */
+function renderLogin(){
+  main.innerHTML = `
+    <div class="auth-panel">
+      <h3>${t('login')}</h3>
+      <div id="loginError" class="error"></div>
+      <label>Email<input id="loginEmail" type="email" placeholder="you@example.com"></label>
+      <label>Password<input id="loginPass" type="password" placeholder="password"></label>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="doLogin">Login</button>
+        <a href="#register" class="link">Create account</a>
+      </div>
+    </div>`;
+  Q('#doLogin').onclick = ()=>{
+    const email = Q('#loginEmail').value.trim().toLowerCase();
+    const pass = Q('#loginPass').value;
+    const user = DB.users.find(u=>u.email === email && u.password === pass);
+    if(!user){ Q('#loginError').textContent = 'Invalid credentials'; return; }
+    setSession(user.id); render(); location.hash = 'dashboard';
+  };
+}
 
-        // Initialize
-        renderStudents();
-    </script>
+function renderRegister(){
+  main.innerHTML = `
+    <div class="auth-panel">
+      <h3>${t('register')}</h3>
+      <div id="regError" class="error"></div>
+      <label>Username<input id="regUser" type="text" placeholder="Your name"></label>
+      <label>Email<input id="regEmail" type="email" placeholder="you@example.com"></label>
+      <label>Password<input id="regPass" type="password" placeholder="password"></label>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="doReg">Create account</button>
+        <a href="#login" class="link">Sign in</a>
+      </div>
+    </div>`;
+  Q('#doReg').onclick = ()=>{
+    const username = Q('#regUser').value.trim();
+    const email = Q('#regEmail').value.trim().toLowerCase();
+    const pass = Q('#regPass').value;
+    if(!username || !email || !pass){ Q('#regError').textContent = 'Please fill all fields'; return; }
+    if(DB.users.some(u=>u.email===email)){ Q('#regError').textContent = 'Email already used'; return; }
+    const user = { id: 'u_' + uid(), username, email, password: pass, is_premium: false, is_admin:false, created_at: Date.now() };
+    DB.users.push(user); saveStore(DB); setSession(user.id); render(); location.hash='dashboard';
+  };
+}
+
+/* -------------------------
+   Dashboard
+   ------------------------- */
+function renderDashboard(){
+  const u = currentUser(); if(!u){ location.hash='login'; return; }
+  main.innerHTML = `
+    <h2>Welcome, ${u.username}</h2>
+    <div class="result">
+      ${u.is_premium ? '<strong>Premium Member ✓</strong><p class="muted">Thanks for supporting the project (demo).</p>' : `<p class="muted">You are on a free account. Upgrade to view premium guides.</p><div style="margin-top:8px"><button class="btn" id="upgradeBtn">${t('upgrade')}</button></div>`}
+    </div>
+
+    <section style="margin-top:14px">
+      <h3>Chatbot</h3>
+      <div id="chat-box" class="chatbox muted">Ask about planting using the form below.</div>
+      <div style="margin-top:8px" class="row">
+        <input id="chatInput" placeholder="${t('chatbot')} — e.g. when to plant rice" style="flex:1">
+        <button class="btn" id="sendChat">Send</button>
+      </div>
+    </section>
+
+    <section style="margin-top:12px">
+      <h3>${t('plant_id')}</h3>
+      <form id="plantForm">
+        <input type="file" accept="image/*" id="plantFile">
+        <div style="margin-top:8px"><button class="btn" id="doIdentify">${t('identify')}</button></div>
+      </form>
+      <div id="plantResult"></div>
+    </section>
+  `;
+  if(!u.is_premium) Q('#upgradeBtn').onclick = simulatePayment;
+  // chat handler
+  Q('#sendChat').onclick = async ()=>{
+    const q = Q('#chatInput').value.trim();
+    const reply = await chatbotReply(q);
+    Q('#chat-box').textContent = reply;
+    Q('#chatInput').value = '';
+  };
+  // plant handler
+  Q('#doIdentify').onclick = (ev) => {
+    ev.preventDefault();
+    const f = Q('#plantFile').files[0];
+    if(!f){ alert('Choose an image'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      Q('#plantResult').innerHTML = `<img class="preview" src="${e.target.result}" alt="preview"><div class="result"><strong>Result: Mangifera indica (Mango)</strong><div class="muted small">Confidence: 72%</div><p>Likely mango. Check leaves and fruit once mature.</p></div>`;
+    };
+    reader.readAsDataURL(f);
+  };
+}
+
+/* -------------------------
+   Chatbot stub (client-side)
+   ------------------------- */
+async function chatbotReply(q){
+  if(!q) return "Please ask a question.";
+  const QL = q.toLowerCase();
+  if(QL.includes('rice')) return "Rice: Best planting after monsoon. Soil: wet, pH 5.5-6.5. Seedling age: 21-30 days.";
+  if(QL.includes('maize')) return "Maize: Plant in well-drained soil; avoid waterlogging. Fertilize at 3 weeks.";
+  if(QL.includes('fertil') || QL.includes('fertilize')) return "General fertilizer tip: split application; balance N-P-K according to soil test.";
+  return "Sorry, I don't know that yet. Try: 'when to plant rice' or 'maize advice'.";
+}
+
+/* -------------------------
+   Plant ID standalone
+   ------------------------- */
+function renderPlantId(){
+  main.innerHTML = `
+    <div class="auth-panel">
+      <h3>${t('plant_id')}</h3>
+      <form id="plantForm2">
+        <input type="file" accept="image/*" id="plantFile2">
+        <div style="margin-top:8px"><button class="btn" id="doIdentify2">${t('identify')}</button></div>
+      </form>
+      <div id="plantResult2"></div>
+    </div>
+  `;
+  Q('#doIdentify2').onclick = (ev) => {
+    ev.preventDefault();
+    const f = Q('#plantFile2').files[0];
+    if(!f){ alert('Choose an image'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      Q('#plantResult2').innerHTML = `<img class="preview" src="${e.target.result}" alt="preview"><div class="result"><strong>Result: Mangifera indica (Mango)</strong><div class="muted small">Confidence: 72%</div><p>Likely mango. This is a demo result.</p></div>`;
+    };
+    reader.readAsDataURL(f);
+  };
+}
+
+/* -------------------------
+   Chat page
+   ------------------------- */
+function renderChat(){
+  main.innerHTML = `
+    <div class="auth-panel">
+      <h3>Chatbot</h3>
+      <div id="chatOnly" class="chatbox muted">Try: "when to plant rice"</div>
+      <div style="margin-top:8px" class="row">
+        <input id="chatOnlyInput" placeholder="${t('chatbot')} — e.g. when to plant rice" style="flex:1">
+        <button class="btn" id="chatOnlySend">Send</button>
+      </div>
+    </div>
+  `;
+  Q('#chatOnlySend').onclick = ()=>{
+    const q = Q('#chatOnlyInput').value.trim();
+    Q('#chatOnly').textContent = chatbotReply(q);
+    Q('#chatOnlyInput').value = '';
+  };
+}
+
+/* -------------------------
+   Admin area (client-side)
+   ------------------------- */
+function renderAdmin(){
+  const u = currentUser();
+  if(!u || !u.is_admin){ main.innerHTML = `<div class="auth-panel"><h3>Access denied</h3><p class="muted">Admin only.</p></div>`; return; }
+  main.innerHTML = `
+    <h2>Admin</h2>
+    <div class="auth-panel">
+      <h3>Add crop</h3>
+      <label>Title<input id="cropTitle"></label>
+      <label>Short description<input id="cropShort"></label>
+      <label>Long description<textarea id="cropLong"></textarea></label>
+      <label><input type="checkbox" id="cropPremium"> Premium only</label>
+      <div style="margin-top:8px"><button class="btn" id="addCropBtn">Add crop</button></div>
+    </div>
+    <div style="margin-top:12px">
+      <h3>Users</h3>
+      <div id="userTable"></div>
+    </div>
+  `;
+  Q('#addCropBtn').onclick = ()=>{
+    const title = Q('#cropTitle').value.trim(), short = Q('#cropShort').value.trim(), long = Q('#cropLong').value.trim(), premium = Q('#cropPremium').checked;
+    if(!title){ alert('Title required'); return; }
+    DB.crops.push({ id: 'c_'+uid(), title, short_desc: short, long_desc: long, premium_only: premium });
+    saveStore(DB); alert('Crop added'); Q('#cropTitle').value=''; renderAdmin();
+  };
+  renderUserTable();
+}
+function renderUserTable(){
+  const container = Q('#userTable');
+  container.innerHTML = '';
+  const table = document.createElement('table'); table.style.width='100%';
+  const header = document.createElement('thead'); header.innerHTML = '<tr><th>id</th><th>username</th><th>email</th><th>premium</th><th>action</th></tr>';
+  table.appendChild(header);
+  const body = document.createElement('tbody');
+  DB.users.forEach(u=>{
+    const tr = document.createElement('tr'); tr.style.borderTop='1px solid rgba(0,0,0,0.06)';
+    tr.innerHTML = `<td style="padding:8px">${u.id}</td><td style="padding:8px">${u.username}</td><td style="padding:8px">${u.email}</td><td style="padding:8px">${u.is_premium? '1':'0'}</td><td style="padding:8px"></td>`;
+    const btn = document.createElement('button'); btn.className='btn'; btn.textContent = u.is_premium? 'Revoke' : 'Grant';
+    btn.onclick = ()=>{
+      u.is_premium = !u.is_premium; saveStore(DB); renderAdmin();
+    };
+    tr.querySelector('td:last-child').appendChild(btn);
+    body.appendChild(tr);
+  });
+  table.appendChild(body);
+  container.appendChild(table);
+}
+
+/* -------------------------
+   Payment simulation (client-side)
+   ------------------------- */
+function simulatePayment(){
+  const u = currentUser(); if(!u) { location.hash='login'; return; }
+  u.is_premium = true; saveStore(DB); alert('Payment simulated. You are now premium.'); render();
+}
+
+/* -------------------------
+   hash change handling
+   ------------------------- */
+window.addEventListener('hashchange', () => {
+  render();
+  renderNav();
+});
+window.addEventListener('load',()=>{
+  // ensure DB loaded from storage (in case changed externally)
+  DB = readStore();
+  render();
+});
+
+/* -------------------------
+   Expose some helpers for console/debug
+   ------------------------- */
+window.AGREEPATH = { DB, saveStore, readStore, setSession, clearSession, currentUser };
+
+/* -------------------------
+   Small history: process hash with query ?id=...
+   ------------------------- */
+// enhance navigation: when a link to #crop?id=... clicked, we want route 'crop'
+document.body.addEventListener('click', (e)=>{
+  const a = e.target.closest('a');
+  if(!a) return;
+  const href = a.getAttribute('href') || '';
+  if(href.startsWith('#crop?id=')){
+    e.preventDefault();
+    location.hash = 'crop?id=' + href.split('?id=')[1];
+    render();
+    renderNav();
+  } else if(href.startsWith('#crop')){
+    // let default
+  }
+});
+</script>
 </body>
 </html>
